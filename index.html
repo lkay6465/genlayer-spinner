@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenLayer Spinner — Community Submission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF7A1A;
+    --magenta:#C24DE0;
+    --violet:#7B5CFA;
+    --ink:#15131C;
+    --paper:#FAF9F7;
+    --paper-dim:#EFEDE9;
+    --night:#0B0A10;
+    --night-dim:#17151F;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:64px 24px 96px; }
+
+  header{ margin-bottom:56px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--violet); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:'>_'; color:var(--orange); font-weight:600; }
+  h1{
+    font-size:clamp(32px,5vw,48px); line-height:1.05; margin:0 0 14px;
+    font-weight:700; letter-spacing:-0.02em;
+  }
+  h1 span{
+    background:linear-gradient(100deg,var(--orange),var(--magenta) 55%,var(--violet));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  p.lede{ font-size:17px; line-height:1.6; color:#4A4750; max-width:58ch; margin:0; }
+
+  /* --- split light/dark stage --- */
+  .stage{
+    display:grid; grid-template-columns:1fr 1fr; border-radius:20px; overflow:hidden;
+    border:1px solid #E4E1DA; margin-bottom:20px;
+  }
+  .panel{ padding:48px 32px; display:flex; flex-direction:column; align-items:center; gap:28px; }
+  .panel.light{ background:var(--paper-dim); }
+  .panel.dark{ background:var(--night); color:#EDEBF2; }
+  .panel .tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    opacity:.55;
+  }
+  .sizes{ display:flex; align-items:center; gap:36px; }
+  .size-item{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .size-item small{ font-family:var(--mono); font-size:10.5px; opacity:.5; }
+
+  @media (max-width:640px){
+    .stage{ grid-template-columns:1fr; }
+    .sizes{ gap:20px; }
+  }
+
+  /* --- section: rationale --- */
+  section{ margin-top:64px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  h2{ font-size:13px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--violet); margin:0 0 14px; }
+  h2::before{ content:'// '; color:var(--orange); }
+  section p{ font-size:15px; line-height:1.65; color:#4A4750; margin:0 0 10px; }
+
+  /* --- code block --- */
+  .code-block{
+    margin-top:64px; border-radius:16px; background:var(--night); color:#EDEBF2;
+    overflow:hidden; border:1px solid #232030;
+  }
+  .code-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px; border-bottom:1px solid #232030; font-family:var(--mono); font-size:12px; opacity:.7;
+  }
+  .code-head button{
+    font-family:var(--mono); font-size:12px; color:#EDEBF2; background:#232030; border:1px solid #322D42;
+    padding:6px 12px; border-radius:8px; cursor:pointer;
+  }
+  .code-head button:hover{ background:#322D42; }
+  pre{ margin:0; padding:20px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.6; }
+
+  footer{ margin-top:56px; font-family:var(--mono); font-size:12px; color:#8A8790; }
+  footer a{ color:var(--violet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">GenLayer Portal · Community Submission</div>
+    <h1>A loading spinner built from <span>how GenLayer reaches consensus.</span></h1>
+    <p class="lede">
+      Three validator nodes orbit and pulse out of sync while they settle on an answer, then the center
+      resolves into a finalized block. It's the Optimistic Democracy story, told in one motion, small enough
+      to run everywhere the Portal shows a loading state.
+    </p>
+  </header>
+
+  <div class="stage">
+    <div class="panel light">
+      <span class="tag">Light background</span>
+      <div class="sizes">
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="24" height="24" alt="GenLayer spinner, small">
+          <small>24px</small>
+        </div>
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="48" height="48" alt="GenLayer spinner, medium">
+          <small>48px</small>
+        </div>
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="96" height="96" alt="GenLayer spinner, large">
+          <small>96px</small>
+        </div>
+      </div>
+    </div>
+    <div class="panel dark">
+      <span class="tag">Dark background</span>
+      <div class="sizes">
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="24" height="24" alt="GenLayer spinner, small, on dark">
+          <small>24px</small>
+        </div>
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="48" height="48" alt="GenLayer spinner, medium, on dark">
+          <small>48px</small>
+        </div>
+        <div class="size-item">
+          <img src="genlayer-spinner.svg" width="96" height="96" alt="GenLayer spinner, large, on dark">
+          <small>96px</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="grid2">
+      <div>
+        <h2>Why this shape</h2>
+        <p>GenLayer's whole pitch is that no single party decides the answer — validators independently
+        propose and converge. The three orbiting nodes are a literal (but abstract) nod to that: they don't
+        move in perfect unison, they pulse with a staggered offset, like votes landing a beat apart before
+        the round closes.</p>
+        <p>The center dot only exists as the finalized block the nodes are circling — it doesn't spin,
+        it just sits there as the thing being agreed on.</p>
+      </div>
+      <div>
+        <h2>Why it holds up at 24px</h2>
+        <p>Everything is built from three shapes: one arc, three dots, one center circle. No text, no fine
+        detail that disappears at icon size. The orange→magenta→violet gradient carries the identity even
+        when the motion itself is too small to read clearly.</p>
+        <p>It's pure SVG + CSS — no JS, no external assets, no Lottie runtime — so it drops into any
+        loading state with a single tag and respects <code>prefers-reduced-motion</code> automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>usage</span>
+      <button onclick="navigator.clipboard.writeText(document.getElementById('snippet').innerText)">Copy</button>
+    </div>
+    <pre id="snippet">&lt;img src="genlayer-spinner.svg" width="32" height="32" alt="Loading"&gt;
+
+&lt;!-- or inline the SVG directly to inherit currentColor for the track ring --&gt;</pre>
+  </div>
+
+  <footer>
+    genlayer-spinner.svg · MIT · submitted for the Portal loading-spinner mission
+  </footer>
+
+</div>
+</body>
+</html>
